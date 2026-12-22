@@ -173,6 +173,24 @@ table.tb th{background:var(--gold2);font-weight:600}
 .mode{font-size:12.5px;border-radius:12px;padding:3px 9px;background:var(--gold2);color:#6b5320}
 .mode.c{background:#e3efe6;color:#245c3b}.mode.p{background:#e3f0e8;color:#234a80}.mode.s{background:#f0e9f7;color:#553a7a}
 footer{flex:none;display:none}
+/* Rituale: celebrazioni */
+.bk .kk{display:block;font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.02em}.xp{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:6px 10px;font-size:13px;color:var(--navy2);min-width:52px}.xp.on{background:var(--gold2)}.subs{border-top:1px solid var(--line)}.reader h5.nth{margin-top:2.4em;border-top:1px solid var(--gold);padding-top:12px;text-align:left}
+.bk.sub{padding-left:26px;background:#fdfbf6}.subs .bk:first-child{border-top:0}.bk.sub .t b{font-weight:500;font-size:15px}
+.ravv p{margin:0;font-size:13.5px}
+.rbar{max-width:788px;margin:8px auto 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.rbar button{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:7px 11px;font-size:14px;white-space:nowrap}
+.rbar button.sec{background:#fff;color:var(--navy)}.rbar button.on{background:var(--gold);border-color:var(--gold)}
+.rbar select{font-size:16px;border:1px solid var(--line);border-radius:8px;padding:4px;background:#fff;color:var(--ink)}
+.rbar.fmt{display:none}.editing .rbar.fmt{display:flex}.rbar.fmt button{background:#fff;color:var(--ink);border-color:var(--line);min-width:40px}
+#r-tx{outline:none}.editing #r-tx{background:#fff;border:2px dashed var(--gold);border-radius:12px;padding:4px 14px 18px}
+#r-tx h2:first-child,#print h2:first-child{margin-top:.8em}
+.reader p.kick{text-align:center;color:var(--muted);font-size:.85em;margin:1em 0 0}.reader.rit .notice{text-align:left;font-family:var(--sans)}
+[hidden]{display:none!important}
+.rnav{display:flex;justify-content:space-between;margin-top:34px;font-family:var(--sans)}
+a.rch{color:var(--navy2);text-decoration:underline;cursor:pointer}
+#print{display:none}
+@media print{html,body{height:auto;background:#fff}body{display:block;overflow:visible}body>*{display:none!important}body>#print{display:block!important;max-width:none;margin:0;padding:0;color:#000;line-height:1.45;font-family:"Times New Roman",Times,serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#print *{font-family:inherit}#print .badge{background:none;color:#000;padding:0;margin:0 .35em 0 0;font-size:1em}#print .badge::after{content:"."}#print .badge small{display:none}#print sup.nt{color:#000}#print table.tb{display:table;font-size:.85em}#print table.tb td,#print table.tb th{border-color:#888;background:none}#print tr{break-inside:avoid}#print h2,#print h3,#print h4,#print h5{color:#000;break-after:avoid;font-size:1.15em}#print h2{font-size:1.5em}#print p{orphans:3;widows:3}#print a{color:inherit;text-decoration:none}}
 </style>
 </head>
 <body>
@@ -435,11 +453,11 @@ function blocksHtml(d,list,terms,opt){opt=opt||{};let h="",i=0;
  return h}
 /* ---------- navigazione */
 const NAV=[];let CURV={v:"home"};
-function go(st,replace){if(!replace)NAV.push(CURV);CURV=st;try{history.pushState(st,"")}catch(e){}closePeek(true);closeDrawer();render()}
-function back(){if(PK.length){closePeek();return}if($("#drawer").classList.contains("on")){closeDrawer();return}CURV=NAV.pop()||{v:"home"};render()}
+function go(st,replace){st=ritRoute(st);if(RIT.save){RIT.save();RIT.save=null}if(CURV.v==="rith")CURV.y=$("#view").scrollTop;if(!replace)NAV.push(CURV);CURV=st;try{history.pushState(st,"")}catch(e){}closePeek(true);closeDrawer();render()}
+function back(){if(PK.length){closePeek();return}if($("#drawer").classList.contains("on")){closeDrawer();return}if(RIT.save){RIT.save();RIT.save=null}CURV=NAV.pop()||{v:"home"};render()}
 window.addEventListener("popstate",()=>back());
 function render(){applyChrome();const s=CURV;$("#hsearch").style.visibility=s.v==="home"?"hidden":"visible";
- if(s.v==="home")renderHome();else if(s.v==="res")renderSearch(s);else if(s.v==="doc")renderDoc(byId[s.id],s.blk,s.hl);else if(s.v==="tav")renderTav(s)}
+ if(s.v==="home")renderHome();else if(s.v==="res")renderSearch(s);else if(s.v==="doc")renderDoc(byId[s.id],s.blk,s.hl);else if(s.v==="tav")renderTav(s);else if(s.v==="rith")renderRitHome(s);else if(s.v==="rit")renderRit(s)}
 /* ---------- home */
 function bookRow(d,n){return `<div class="bk" data-open="${d.id}"><span class="n">${d.num}</span><span class="t"><b>${esc(d.title)}</b>${stHtml(d)}</span>${n?`<span class="c">${n}</span>`:""}</div>`}
 function bookList(cnt){const sc=scope(),m=Object.fromEntries(sc.map(d=>[d.num,d]));let h="";const used=new Set();
@@ -577,8 +595,126 @@ function renderTav(s){const v=$("#view");const d=byId[S.lang+"-17"];const cfg=TA
      const last=cs[cs.length-1];o+=`<div class="m">${g.mode&&tab[1]==="ABCD"?`<span class="mode ${g.mode[0]}">${esc(g.who)} · ${g.mode[1]}</span>`:""}<span class="lk">${esc(ua)} ${richRange(d,i,last[0],last[1],null)}</span></div></div>`}}}
   $("#tlist").innerHTML=o||`<div class="empty">${esc(tnone)}</div>`};
  draw();$("#tf").oninput=()=>{CURV.f=$("#tf").value;draw()}}
+/* ---------- ogni libro un capitolo alla volta; nel Rituale una celebrazione alla volta, da copiare, modificare e stampare */
+const RU={
+ it:{chs:"Capitoli",lead2:"Scegli il capitolo: si apre da solo. Si può copiare e stampare.",front:"Frontespizio",book:"Il libro",secs:"sezioni",chapters:"Celebrazioni",whole:"Tutto il capitolo",full:"Tutto il libro di seguito",intro:"Per cominciare",end:"In fondo al libro",lead:"Scegli la celebrazione: si apre da sola e si può copiare, modificare e stampare.",edit:"✎ Modifica",done:"✓ Fine",copy:"⧉ Copia",copied:"✓ Copiato",print:"🖨 Stampa",word:"⬇ Word",reset:"↺ Testo del libro",reset_q:"Togliere le tue modifiche e tornare al testo del libro?",mod:"modificata da te",note:"Testo modificato da te. Resta solo su questo dispositivo: il libro non cambia.",old:"Dopo le tue modifiche il testo del libro è stato aggiornato: tocca «Testo del libro» per vedere quello nuovo.",nosave:"Le modifiche non si possono salvare su questo dispositivo: copia o stampa prima di chiudere.",paper:"Foglio",size:"Carattere",red:"Rosso",black:"Nero",prev:"‹ Precedente",next:"Successiva ›",fail:"Non riesco a copiare: seleziona il testo e copialo a mano."},
+ pt:{chs:"Capítulos",lead2:"Escolha o capítulo: ele se abre sozinho. Pode ser copiado e impresso.",front:"Folha de rosto",book:"O livro",secs:"seções",chapters:"Celebrações",whole:"Todo o capítulo",full:"Todo o livro em sequência",intro:"Para começar",end:"No fim do livro",lead:"Escolha a celebração: ela se abre sozinha e pode ser copiada, modificada e impressa.",edit:"✎ Modificar",done:"✓ Concluir",copy:"⧉ Copiar",copied:"✓ Copiado",print:"🖨 Imprimir",word:"⬇ Word",reset:"↺ Texto do livro",reset_q:"Retirar as suas modificações e voltar ao texto do livro?",mod:"modificada por você",note:"Texto modificado por você. Fica só neste dispositivo: o livro não muda.",old:"Depois das suas modificações o texto do livro foi atualizado: toque em «Texto do livro» para ver o novo.",nosave:"As modificações não podem ser salvas neste dispositivo: copie ou imprima antes de fechar.",paper:"Folha",size:"Letra",red:"Vermelho",black:"Preto",prev:"‹ Anterior",next:"Seguinte ›",fail:"Não foi possível copiar: selecione o texto e copie-o à mão."},
+ es:{chs:"Capítulos",lead2:"Elija el capítulo: se abre solo. Se puede copiar e imprimir.",front:"Portada",book:"El libro",secs:"secciones",chapters:"Celebraciones",whole:"Todo el capítulo",full:"Todo el libro seguido",intro:"Para comenzar",end:"Al final del libro",lead:"Elija la celebración: se abre sola y se puede copiar, modificar e imprimir.",edit:"✎ Modificar",done:"✓ Listo",copy:"⧉ Copiar",copied:"✓ Copiado",print:"🖨 Imprimir",word:"⬇ Word",reset:"↺ Texto del libro",reset_q:"¿Quitar sus modificaciones y volver al texto del libro?",mod:"modificada por usted",note:"Texto modificado por usted. Queda solo en este dispositivo: el libro no cambia.",old:"Después de sus modificaciones el texto del libro se actualizó: toque «Texto del libro» para ver el nuevo.",nosave:"Las modificaciones no se pueden guardar en este dispositivo: copie o imprima antes de cerrar.",paper:"Hoja",size:"Letra",red:"Rojo",black:"Negro",prev:"‹ Anterior",next:"Siguiente ›",fail:"No se pudo copiar: seleccione el texto y cópielo a mano."},
+ en:{chs:"Chapters",lead2:"Choose the chapter: it opens on its own. It can be copied and printed.",front:"Title page",book:"The book",secs:"sections",chapters:"Celebrations",whole:"The whole chapter",full:"The whole book in sequence",intro:"To begin",end:"At the end of the book",lead:"Choose the celebration: it opens on its own and can be copied, edited, and printed.",edit:"✎ Edit",done:"✓ Done",copy:"⧉ Copy",copied:"✓ Copied",print:"🖨 Print",word:"⬇ Word",reset:"↺ Text of the book",reset_q:"Remove your changes and return to the text of the book?",mod:"edited by you",note:"Text edited by you. It stays only on this device: the book does not change.",old:"The text of the book was updated after your changes: tap “Text of the book” to see the new one.",nosave:"Changes cannot be saved on this device: copy or print before closing.",paper:"Paper",size:"Type",red:"Red",black:"Black",prev:"‹ Previous",next:"Next ›",fail:"Could not copy: select the text and copy it by hand."}};
+const ru=k=>(RU[S.lang]||RU.it)[k];
+/* capitolo → [titoli interni da cui comincia un'altra celebrazione, la prima prende il nome del capitolo] */
+const RCUT={IV:[[0],1],V:[[3],1],VI:[[0],1],X:[[2,4],0],XI:[[1],0],XIII:[[1,2,3],0],XIV:[[1],0]};
+const EDK=/^(?:Allegat|Appendic|Anexo|Apêndice|Apéndice|Annex|Appendi|Modell|I modelli|Os modelos|Los modelos)/i;
+function ritual(d){if(d.rit)return d.rit;const H=[];d.b.forEach((b,i)=>{if(b.t==="h")H.push(i)});const H1=H.filter(i=>d.b[i].l===1);const L=[];const rt=d.num==="16";
+ const fn=d.b.findIndex(b=>b.t==="n"),end=fn>0?fn:d.b.length;
+ if(H1.length&&H1[0]>0)L.push({key:"f",kind:"cap",a:0,e:H1[0],title:ru("front"),name:ru("front"),kick:"",p:[],s:[],front:1});
+ H1.forEach((a,k)=>{const e=k+1<H1.length?H1[k+1]:end,x=d.b[a].x;const cut=x.indexOf(" · ");const kick=cut>0?x.slice(0,cut):"",name=cut>0?x.slice(cut+3):x;const sub=H.filter(i=>i>a&&i<e&&d.b[i].l===2);
+  const m=rt&&x.match(/^(?:Capitolo|Capítulo|Chapter) ([IVX]+) · /);
+  if(e-a===1||(rt&&cut>0&&!m)){L.push({key:"h"+k,kind:"part",a,e,title:x,name:x});return}
+  const c={key:m?m[1]:"h"+k,kind:"cap",a,e,title:x,name,kick,p:[],s:sub,ed:rt?!!m:(d.num==="06"&&!!kick)||EDK.test(x)};
+  if(m&&RCUT[m[1]]){const Q=RCUT[m[1]],cs=[a,...Q[0].map(n=>sub[n]),e];for(let j=0;j<cs.length-1;j++)c.p.push({key:c.key+"."+j,a:cs[j],e:cs[j+1],name:j?d.b[cs[j]].x:(Q[1]?name:d.b[sub[0]].x),cap:c,ed:true})}
+  else if(!rt&&e-a>250&&sub.length>3){const cs=[a,...sub.slice(1),e];for(let j=0;j<cs.length-1;j++)c.p.push({key:c.key+"."+j,a:cs[j],e:cs[j+1],name:d.b[sub[j]].x,cap:c,ed:c.ed})}
+  L.push(c)});
+ if(fn>0)L.push({key:"n",kind:"cap",a:fn,e:d.b.length,title:t("doc_notes_h"),name:t("doc_notes_h"),kick:"",p:[],s:[],notes:1});
+ const seq=[];for(const c of L)if(c.kind!=="part"){if(c.p.length)c.p.forEach(p=>seq.push(p));else seq.push(c)}
+ const all={};for(const c of L){all[c.key]=c;(c.p||[]).forEach(p=>all[p.key]=p)}
+ return d.rit={L,seq,all}}
+const rkey=(d,s)=>"fsa-rit-"+d.lang+"-"+s.key;
+const rget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const rset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+function rhash(d,s){let h=0;for(let i=s.a;i<s.e;i++){const x=d.b[i].x;for(let j=0;j<x.length;j++)h=(h*31+x.charCodeAt(j))|0}return h}
+function ritRoute(st){const d=byId[st.id];if(st.v!=="doc"||!d||st.full)return st;if(st.blk==null)return{v:"rith",id:st.id};
+ const R=ritual(d);const s=R.seq.find(s=>st.blk>=s.a&&st.blk<s.e);return s?{v:"rit",id:st.id,key:s.key,blk:st.blk,hl:st.hl}:{v:"rith",id:st.id}}
+const jumpBox=d=>d.b.some(b=>b.t==="p"&&b.n)?`<input id="jump" type="number" inputmode="numeric" min="1" placeholder="${unit(d.num)}">`:"";
+function jumpOn(d){const j=$("#jump");if(j)j.onkeydown=e=>{if(e.key==="Enter"){const i=idx(d).art.get(+e.target.value);if(i!=null)go({v:"doc",id:d.id,blk:i});else e.target.style.background="#fdd"}}}
+function renderRitHome(s){const d=byId[s.id],R=ritual(d),v=$("#view");S.doc=d;S.docMode=true;v.classList.remove("editing");const rt=d.num==="16";
+ const row=c=>`<div class="bk" data-rit="${c.key}"><span class="t">${c.kick?`<small class="kk">${esc(c.kick)}</small>`:""}<b>${esc(c.name)}</b>${rget(rkey(d,c))?`<span class="st"><i></i>${esc(ru("mod"))}</span>`:""}</span>${!rt&&(c.p.length||c.s.length)?`<button class="xp" data-xp="1" aria-expanded="false" aria-label="${esc(ru("secs"))}">${c.p.length||c.s.length} ▾</button>`:""}</div>`;
+ const subs=(c,o)=>{const l=c.p.length?c.p.map(p=>`<div class="bk sub" data-rit="${p.key}"><span class="t"><b>${esc(p.name)}</b>${rget(rkey(d,p))?`<span class="st"><i></i>${esc(ru("mod"))}</span>`:""}</span></div>`):rt?[]:c.s.map(i=>`<div class="bk sub" data-open="${d.id}" data-blk="${i}"><span class="t"><b>${esc(d.b[i].x)}</b></span></div>`);return l.length?`<div class="subs"${o?"":" hidden"}>${l.join("")}</div>`:""};
+ let h="",open=false;const close=()=>{if(open)h+="</div>";open=false},start=()=>{if(!open)h+='<div class="books">';open=true};
+ for(const c of R.L){
+  if(c.kind==="part"){close();h+=`<h2 class="sec">${esc(c.title)}</h2>`;const l=[];for(let i=c.a+1;i<c.e;i++)if(d.b[i].t==="p")l.push(i);if(l.length)h+=`<div class="gn ravv">${blocksHtml(d,l,null)}</div>`;continue}
+  if(rt&&/^h/.test(c.key)&&c.a>600&&open){close();h+=`<h2 class="sec">${esc(ru("end"))}</h2>`}
+  start();h+=row(c)+subs(c,rt)}
+ start();h+=`<div class="bk" data-ritfull="1"><span class="t"><b>${esc(ru("full"))}</b></span></div>`;close();
+ v.innerHTML=`<div class="rhead"><div class="in"><button class="chip" onclick="back()">←</button><div class="ti"><b>${d.num} · ${esc(d.title)}</b>${stHtml(d)}</div>${jumpBox(d)}</div></div><div class="wrap"><p class="summary">${esc(ru(rt?"lead":"lead2"))}</p>${h}</div>`;v.scrollTop=s.y||0;jumpOn(d)}
+function secNotes(d,s){if(s.notes)return[];const ix=idx(d),o=[];for(let i=s.a;i<s.e;i++){const ks=d.hasR?(d.R[i]||[]).filter(r=>r[3]==="").map(r=>r[4]):[...d.b[i].x.matchAll(/\[(\d+)\]/g)].map(m=>+m[1]);for(const k of ks){const n=ix.note.get(k);if(n!=null&&!o.includes(n))o.push(n)}}return o}
+function ritHtml(d,s,terms){const l=[];for(let i=s.a;i<s.e;i++)l.push(i);let h=blocksHtml(d,l,terms,{ids:1,rev:d.num!=="16"});const nn=secNotes(d,s);if(nn.length)h+=`<h5 class="nth">${esc(t("doc_notes_h"))}</h5>`+blocksHtml(d,nn,terms,{ids:1});
+ if(s.cap&&s.a!==s.cap.a)h=`<p class="kick">${esc(s.cap.title)}</p>`+h;
+ if(d.num==="16"&&/^(Indice|Índice|Subject)/i.test(s.title||""))h=h.replace(/>([^<]+)/g,(m,x)=>">"+x.replace(/\b([IVX]+)\b/g,(q,r)=>ritual(d).all[r]?`<a class="rch" data-rit="${r}">${r}</a>`:q));
+ return h}
+const RIT={};
+function renderRit(s){const d=byId[s.id],R=ritual(d),x=R.all[s.key];if(!x){renderRitHome(s);return}S.doc=d;S.docMode=true;const v=$("#view"),k=rkey(d,x);const sv=rget(k);
+ const terms=(S.art||!s.hl||sv)?[]:S.terms;const flat=x.cap||!x.p||!x.p.length?R.seq:R.L.filter(c=>c.kind!=="part");const pos=flat.indexOf(x),P=flat[pos-1],N=flat[pos+1];
+ const pf=rget("fsa-rit-foglio")||{f:"A4",c:"12"};
+ v.innerHTML=`<div class="rhead"><div class="in"><button class="chip" onclick="back()">←</button><div class="ti"><b>${esc(x.cap&&x.name!==x.cap.name?(x.cap.kick||x.cap.name)+" · "+x.name:x.title||x.cap.title)}</b><span class="st"><i></i>${esc(d.title)}</span></div><button class="chip" data-rithome="1">${esc(ru(d.num==="16"?"chapters":"chs"))}</button>${jumpBox(d)}</div>
+ <div class="rbar"><button id="r-ed"${x.ed?"":" hidden"}>${esc(ru("edit"))}</button><button id="r-cp">${esc(ru("copy"))}</button><button id="r-pr">${esc(ru("print"))}</button><button id="r-wd">${esc(ru("word"))}</button><label>${esc(ru("paper"))} <select id="r-f"><option>A4</option><option>A5</option></select></label><label>${esc(ru("size"))} <select id="r-c">${["11","12","14","16","18","20"].map(n=>`<option>${n}</option>`).join("")}</select></label><button id="r-rs" class="sec">${esc(ru("reset"))}</button></div>
+ <div class="rbar fmt"><button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="red" style="color:#9b1c1c">${esc(ru("red"))}</button><button data-cmd="black">${esc(ru("black"))}</button><button data-cmd="undo">↶</button><button data-cmd="redo">↷</button></div>
+ <div class="occ" id="occ"><span id="hc"></span><button class="chip" onclick="step(-1)">▲</button><button class="chip" onclick="step(1)">▼</button></div></div>
+ <div class="reader rit"><div class="notice" id="r-nt" hidden></div><div id="r-tx" lang="${d.lang}"></div><div class="rnav">${P?`<button class="chip" data-rit="${P.key}">${esc(ru("prev"))}</button>`:"<span></span>"}${N?`<button class="chip" data-rit="${N.key}">${esc(ru("next"))}</button>`:""}</div></div>`;
+ const tx=$("#r-tx"),nt=$("#r-nt"),rs=$("#r-rs"),ed=$("#r-ed");tx.innerHTML=sv?sv.h:ritHtml(d,x,terms);
+ const state=(m,old)=>{rs.hidden=!m;nt.hidden=!m;nt.textContent=ru("note")+(old?" "+ru("old"):"")};state(!!sv,sv&&sv.v!==rhash(d,x));
+ let tm=null,dirty=false;const ver=sv?sv.v:rhash(d,x);
+ const save=()=>{clearTimeout(tm);if(!dirty)return;dirty=false;if(!rset(k,{h:tx.innerHTML,v:ver})){nt.hidden=false;nt.textContent=ru("nosave")}else state(true,ver!==rhash(d,x))};
+ RIT.save=save;tx.oninput=()=>{dirty=true;clearTimeout(tm);tm=setTimeout(save,500)};
+ tx.onpaste=e=>{if(!tx.isContentEditable)return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))};
+ tx.ondrop=e=>e.preventDefault();
+ ed.onclick=()=>{const on=tx.contentEditable!=="true";tx.contentEditable=on?"true":"false";v.classList.toggle("editing",on);ed.textContent=ru(on?"done":"edit");ed.classList.toggle("on",on);if(on){try{document.execCommand("defaultParagraphSeparator",false,"p");document.execCommand("styleWithCSS",false,true)}catch(e){}tx.focus({preventScroll:true})}else{save();tx.blur()}};
+ v.classList.remove("editing");jumpOn(d);
+ v.querySelectorAll("[data-cmd]").forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.cmd;if(c==="red"||c==="black")document.execCommand("foreColor",false,c==="red"?"#9b1c1c":"#1d2433");else document.execCommand(c)}});
+ rs.onclick=()=>{if(!confirm(ru("reset_q")))return;dirty=false;clearTimeout(tm);RIT.save=null;rset(k,null);renderRit({...s,blk:null,hl:false})};
+ const F=$("#r-f"),C=$("#r-c");F.value=pf.f;C.value=pf.c;F.onchange=C.onchange=()=>rset("fsa-rit-foglio",{f:F.value,c:C.value});
+ const cp=$("#r-cp");cp.onclick=async()=>{save();const M=ritModel(tx);const ok=await ritCopy(ritToHtml(M),ritToText(M));if(ok){cp.textContent=ru("copied");setTimeout(()=>{if(cp.isConnected)cp.textContent=ru("copy")},1500)}else{nt.hidden=false;nt.textContent=ru("fail")}};
+ $("#r-pr").onclick=()=>{save();ritPrint(tx,F.value,+C.value,x.title||x.name,d)};
+ $("#r-wd").onclick=()=>{save();const u=URL.createObjectURL(ritDocx(ritModel(tx),F.value,+C.value,d.lang));const a=document.createElement("a");a.href=u;a.download=(d.title+" - "+(x.cap?(x.cap.kick||x.cap.name)+" - "+x.name:x.title)).replace(/[^\p{L}\p{N} ._-]+/gu," ").replace(/ +/g," ").trim().slice(0,110)+".docx";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)};
+ S.marks=[...tx.querySelectorAll("mark")];S.cur=-1;
+ if(s.blk!=null){const m=S.marks.findIndex(m=>{const p=m.closest("[id]");return p&&p.id==="b"+s.blk});if(m>=0)setCur(m);else goBlock(s.blk)}else v.scrollTop=0;hcount()}
+/* il testo come sta sullo schermo → paragrafi con grassetto, corsivo e rosso */
+function ritModel(tx){const out=[];const wasM=[...tx.querySelectorAll("mark")];
+ const red=c=>{const m=(c||"").match(/\d+/g);return !!m&&+m[0]>120&&+m[1]<70&&+m[2]<70};
+ const BL=/^(P|H[1-6]|DIV|LI|BLOCKQUOTE|TABLE|UL|OL)$/;
+ const blk=(el,cell)=>{const cs=getComputedStyle(el);const p={h:/^H[1-6]$/.test(el.tagName)?+el.tagName[1]:0,al:{center:"center",right:"right",end:"right",justify:"both"}[cs.textAlign]||"left",li:el.classList.contains("li"),sc:/small-caps/.test(cs.fontVariantCaps||cs.fontVariant),r:[]};
+  const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){let t=c.nodeValue;if(!t)continue;const q=getComputedStyle(n.classList&&n.classList.contains("rf")?n.parentElement:n);p.r.push({t,b:+q.fontWeight>=600,i:q.fontStyle==="italic",c:red(q.color),s:n.tagName==="SUP"})}
+    else if(c.nodeType===1){if(c.tagName==="BR")p.r.push({t:"\n"});else if(c.tagName==="TABLE"){flush();const tb=[...c.rows].map(r=>[...r.cells].map(q=>({h:q.tagName==="TH",r:blk(q,1).r})));if(tb.length)out.push({tb,r:[{t:"x"}]})}else if(c.tagName==="SMALL"&&n.classList&&n.classList.contains("badge")){}else if(!cell&&BL.test(c.tagName)){flush();const s=blk(c);if(s.r.length)out.push(s)}else{walk(c);if(c.classList.contains("mk"))p.r.push({t:"\t"});if(c.classList.contains("badge"))p.r.push({t:". "});if(c.classList.contains("cap"))p.r.push({t:"\n"})}}}};
+  const flush=()=>{if(cell)return;if(p.r.some(r=>r.t.trim()))out.push({...p,r:p.r});p.r=[]};walk(el);return p};
+ const root=blk(tx);if(root.r.some(r=>r.t.trim()))out.push(root);
+ const cl=r=>r.map(r=>({...r,t:r.t.replace(/[ \u00a0]*\n[ ]*/g,"\n").replace(/ {2,}/g," ")}));for(const p of out){if(p.tb){p.tb.forEach(r=>r.forEach(c=>c.r=cl(c.r)));continue}p.r=p.r.map(r=>({...r,t:r.t.replace(/[ \u00a0]*\n[ ]*/g,"\n").replace(/ {2,}/g," ")}));const last=p.r[p.r.length-1];if(last)last.t=last.t.replace(/\s+$/,"")}
+ return out.filter(p=>p.r.some(r=>r.t.trim()))}
+function ritToText(M){return M.map(p=>p.tb?p.tb.map(r=>r.map(c=>c.r.map(r=>r.t).join("").replace(/\s+/g," ")).join(" | ")).join("\n"):(p.h?"\n":"")+p.r.map(r=>r.t).join("").replace(/\t/g," ")).join("\n\n").replace(/\n{4,}/g,"\n\n\n").trim()}
+function ritToHtml(M){const rr=L=>L.map(r=>{let h=esc(r.t).replace(/\n/g,"<br>").replace(/\t/g," ");if(r.b)h=`<b>${h}</b>`;if(r.i)h=`<i>${h}</i>`;if(r.s)h=`<sup>${h}</sup>`;if(r.c)h=`<span style="color:#9b1c1c">${h}</span>`;return h}).join("");
+ return `<div style="font-family:'Times New Roman',serif;font-size:12pt">`+M.map(p=>{if(p.tb)return `<table style="border-collapse:collapse;width:100%">${p.tb.map(r=>`<tr>${r.map(c=>`<td style="border:1px solid #888;padding:4pt;vertical-align:top;font-size:11pt">${rr(c.r)}</td>`).join("")}</tr>`).join("")}</table><p></p>`;const tg=p.h===2?"h1":p.h?"h2":"p";return `<${tg} style="text-align:${p.al==="both"?"justify":p.al};margin:0 0 ${p.h?10:6}pt;font-family:'Times New Roman',serif;font-size:${p.h===2?16:p.h?13:12}pt;color:#000">${rr(p.r)}</${tg}>`}).join("")+"</div>"}
+async function ritCopy(html,text){try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);return true}}catch(e){}
+ let ok=false;const f=e=>{e.preventDefault();e.clipboardData.setData("text/html",html);e.clipboardData.setData("text/plain",text);ok=true};document.addEventListener("copy",f);try{document.execCommand("copy")}catch(e){}document.removeEventListener("copy",f);if(ok)return true;
+ try{await navigator.clipboard.writeText(text);return true}catch(e){return false}}
+function ritPrint(tx,f,c,title,d){let p=$("#print");if(!p){p=document.createElement("div");p.id="print";document.body.appendChild(p)}
+ p.className="reader rit";p.lang=d.lang;p.innerHTML=tx.innerHTML.replace(/<\/?mark[^>]*>/g,"").replace(/ id="[^"]*"/g,"");p.style.fontSize=c+"pt";
+ let st=$("#pgsz");if(!st){st=document.createElement("style");st.id="pgsz";document.head.appendChild(st)}st.textContent=`@page{size:${f};margin:${f==="A5"?"14mm 13mm 16mm":"20mm 20mm 20mm 25mm"}}`;
+ const o=document.title;document.title=title;const end=()=>{document.title=o;window.removeEventListener("afterprint",end)};window.addEventListener("afterprint",end);window.print()}
+/* file Word vero (.docx), senza librerie esterne */
+const CRCT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function zipStore(files){const te=new TextEncoder(),parts=[],cd=[];let off=0;const u=(n,b)=>{const a=[];for(let i=0;i<b;i++)a.push((n>>>(8*i))&255);return a};
+ for(const [n,s] of files){const nb=te.encode(n),db=te.encode(s);let c=0xFFFFFFFF;for(const x of db)c=CRCT[(c^x)&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;const m=[...u(20,2),...u(0x800,2),...u(0,2),...u(0,2),...u(0x5A21,2),...u(c,4),...u(db.length,4),...u(db.length,4),...u(nb.length,2),...u(0,2)];
+  const lh=new Uint8Array([0x50,0x4B,3,4,...m]);parts.push(lh,nb,db);cd.push([new Uint8Array([0x50,0x4B,1,2,...u(20,2),...m,...u(0,2),...u(0,2),...u(0,2),...u(0,4),...u(off,4)]),nb]);off+=lh.length+nb.length+db.length}
+ let cl=0;for(const [a,b] of cd){parts.push(a,b);cl+=a.length+b.length}parts.push(new Uint8Array([0x50,0x4B,5,6,0,0,0,0,...u(cd.length,2),...u(cd.length,2),...u(cl,4),...u(off,4),0,0]));return parts}
+function ritDocx(M,f,c,lang){const x=s=>s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';const L={it:"it-IT",pt:"pt-BR",es:"es-PE",en:"en-US"}[lang]||"it-IT";
+ const run=(r,p)=>{const sz=p.h===2?c*2+8:p.h?c*2+2:0;const pr=(r.b||p.h?"<w:b/>":"")+(r.i?"<w:i/>":"")+(p.sc?"<w:smallCaps/>":"")+(r.c?'<w:color w:val="9B1C1C"/>':"")+(sz?`<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>`:"")+(r.s?'<w:vertAlign w:val="superscript"/>':"");
+  return `<w:r>${pr?`<w:rPr>${pr}</w:rPr>`:""}${r.t.split(/(\n|\t)/).map(s=>s==="\n"?"<w:br/>":s==="\t"?(p.li?"<w:tab/>":'<w:t xml:space="preserve"> </w:t>'):s?`<w:t xml:space="preserve">${x(s)}</w:t>`:"").join("")}</w:r>`};
+ const tw=f==="A5"?6803:9354;const body=M.map(p=>{if(p.tb){const n=Math.max(...p.tb.map(r=>r.length)),w=Math.floor(tw/n);return `<w:tbl><w:tblPr><w:tblW w:w="${w*n}" w:type="dxa"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="888888"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${`<w:gridCol w:w="${w}"/>`.repeat(n)}</w:tblGrid>${p.tb.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((c,i)=>`<w:tc><w:tcPr><w:tcW w:w="${i===r.length-1?w*(n-r.length+1):w}" w:type="dxa"/>${i===r.length-1&&r.length<n?`<w:gridSpan w:val="${n-r.length+1}"/>`:""}</w:tcPr><w:p><w:pPr><w:spacing w:after="40" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>${c.r.map(q=>run(q,{})).join("")}</w:p></w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`}return `<w:p><w:pPr>${p.h?`<w:pStyle w:val="Heading${p.h===2?1:2}"/><w:keepNext/>`:""}<w:spacing w:before="${p.h?240:0}" w:after="${p.h?160:120}"/>${p.li?'<w:ind w:left="425" w:hanging="425"/>':""}<w:jc w:val="${p.al}"/></w:pPr>${p.r.map(r=>run(r,p)).join("")}</w:p>`}).join("");
+ const pg=f==="A5"?'<w:pgSz w:w="8391" w:h="11906"/><w:pgMar w:top="850" w:right="794" w:bottom="907" w:left="794" w:header="454" w:footer="454" w:gutter="0"/>':'<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1418" w:header="567" w:footer="567" w:gutter="0"/>';
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';const O="http://schemas.openxmlformats.org/officeDocument/2006/relationships",K="http://schemas.openxmlformats.org/package/2006/";const T="application/vnd.openxmlformats-officedocument.wordprocessingml.";
+ const hs=n=>`<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="${n-1}"/></w:pPr><w:rPr><w:b/></w:rPr></w:style>`;
+ return new Blob(zipStore([["[Content_Types].xml",`${H}<Types xmlns="${K}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${T}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${T}styles+xml"/><Override PartName="/word/footer1.xml" ContentType="${T}footer+xml"/></Types>`],
+  ["_rels/.rels",`${H}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="word/document.xml"/></Relationships>`],
+  ["word/_rels/document.xml.rels",`${H}<Relationships xmlns="${K}relationships"><Relationship Id="rId1" Type="${O}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${O}/footer" Target="footer1.xml"/></Relationships>`],
+  ["word/styles.xml",`${H}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="${c*2}"/><w:szCs w:val="${c*2}"/><w:lang w:val="${L}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${hs(1)}${hs(2)}</w:styles>`],
+  ["word/footer1.xml",`${H}<w:ftr ${W}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`],
+  ["word/document.xml",`${H}<w:document ${W} xmlns:r="${O}"><w:body>${body}<w:sectPr><w:footerReference w:type="default" r:id="rId2"/>${pg}</w:sectPr></w:body></w:document>`]]),{type:T+"document"})}
 /* ---------- eventi */
 document.addEventListener("click",e=>{const t=e.target;let el;
+ if(t.closest("#r-tx")&&$("#view").classList.contains("editing"))return;
+ if(el=t.closest("[data-xp]")){const q=el.closest(".bk").nextElementSibling;q.hidden=!q.hidden;el.classList.toggle("on",!q.hidden);el.setAttribute("aria-expanded",!q.hidden);return}
+ if(el=t.closest("[data-rit]")){go({v:"rit",id:S.doc.id,key:el.dataset.rit},!!el.closest(".rnav"));return}
+ if(t.closest("[data-rithome]")){go({v:"rith",id:S.doc.id});return}
+ if(t.closest("[data-ritfull]")){go({v:"doc",id:S.doc.id,full:1});return}
  if(el=t.closest(".rf")){e.stopPropagation();const tg=target(el.dataset.t,el.dataset.k);if(tg)openPeek(tg.d,tg.i);return}
  if(el=t.closest(".nt")){const d=byId[el.dataset.d];const i=idx(d).note.get(+el.dataset.k);if(i!=null)openPeek(d,i);return}
  if(el=t.closest(".badge[data-i]")){openPeek(byId[el.dataset.d],+el.dataset.i);return}
@@ -620,6 +756,7 @@ DOMANDA: ${q}`;
   {name:"cerca",description:"Cerca nella normativa i passi più pertinenti a delle parole chiave (con sinonimi). Restituisce fino a 10 passi con riferimento, sezione e testo.",inputSchema:{type:"object",properties:{parole:{type:"string",description:"parole chiave e sinonimi separati da spazi"}},required:["parole"]},execute:async i=>toolCerca(i)},
   {name:"leggi",description:"Legge per intero un articolo (o una nota) di un libro.",inputSchema:{type:"object",properties:{libro:{type:"string",description:"numero del libro, es. 01, 02, 06a, 15"},numero:{type:"integer"},nota:{type:"boolean",description:"true se è il numero di una nota"}},required:["libro","numero"]},execute:async i=>toolLeggi(i)}]});show(r.text,true)}
  catch(e){box.innerHTML=`<h4>${esc(t("ans_title"))}</h4><p>${e&&e.code==="rate_limited"?esc(t("ask_rate")):esc(t("ask_fail").split("{0}").join(String(e&&(e.message||e.code)||e)))}</p><button class="tool" onclick="askClaude()">${esc(t("ask_retry"))}</button>`}}
+window.addEventListener("pagehide",()=>{if(RIT.save)RIT.save()});
 render();
 
 
