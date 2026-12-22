@@ -94,13 +94,32 @@ a.cit{color:var(--navy2);font-weight:600;cursor:pointer;white-space:nowrap}
 .rhead input{width:74px;font-size:16px;padding:5px 8px;border:1px solid var(--line);border-radius:16px;text-align:center}
 .occ{display:none;max-width:788px;margin:6px auto 0;font-size:13px;color:var(--muted);align-items:center;gap:8px}
 .occ.on{display:flex}
-.reader{font-family:var(--serif);font-size:17.5px;line-height:1.62;max-width:720px;margin:0 auto;padding:10px 18px 60px}
-.reader p{margin:.55em 0;white-space:pre-line}
+.reader{font-family:var(--serif);font-size:17.5px;line-height:1.6;max-width:720px;margin:0 auto;padding:10px 18px 60px}
+.reader p{margin:.6em 0;white-space:pre-line}
+/* testo giustificato a destra e a sinistra, con la divisione in sillabe */
+.reader p,.ptext p,.hit .tx,.row .a,.row .f,.gn,.notice,.legend span,.ansbody p,.ansbody li{text-align:justify;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+@media(min-width:760px){table.tb td.j{text-align:justify;-webkit-hyphens:auto;hyphens:auto}}
 .reader p.art{margin-top:1.05em}
 .reader p.note{font-size:14.5px;color:#444;line-height:1.5}
-.reader h2,.reader h3,.reader h4,.reader h5{font-family:var(--sans);color:var(--navy);line-height:1.25;margin:1.6em 0 .5em}
-.reader h2{font-size:21px;border-bottom:2px solid var(--gold);padding-bottom:6px}
-.reader h3{font-size:17.5px}.reader h4{font-size:15.5px;color:var(--gold)}.reader h5{font-size:15px;color:var(--gold)}
+.reader p.li,.ptext p.li{padding-left:1.7em;text-indent:-1.7em;margin:.35em 0}.mk{display:inline-block;width:1.7em;text-indent:0;text-align:left}
+.reader p.frm,.ptext p.frm{text-align:left}
+.reader p.ctr,.ptext p.ctr{text-align:center}.reader p.rgt,.ptext p.rgt{text-align:right}
+.reader p.rub,.ptext p.rub{color:#9b1c1c;font-style:italic}
+.fb{font-weight:700}.fi{font-style:italic}.fr{color:#9b1c1c}.rub .fi{font-style:italic}
+/* frontespizio e titoli come nelle Costituzioni approvate */
+.reader p.cov{text-align:center;hyphens:manual;-webkit-hyphens:manual;margin:.2em 0;color:var(--navy);line-height:1.25}
+.reader p.c1{font-size:21px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}.reader p.c2{font-size:26px;font-weight:700;margin:.35em 0}.reader p.c3{font-size:16px;color:#555}
+.reader p.cov:first-child{margin-top:1.4em}
+.reader h2,.reader h3,.reader h4,.reader h5,.ptext h2,.ptext h3,.ptext h4,.ptext h5{font-family:var(--serif);color:var(--navy);line-height:1.25;margin:1.5em 0 .6em;text-wrap:balance}
+.reader h2,.ptext h2{font-size:24px;text-align:center;font-variant-caps:small-caps;margin-top:2.2em;padding-bottom:12px;border-bottom:1px solid var(--gold)}
+.reader h2 .cap,.ptext h2 .cap{display:block;font-weight:400;margin-bottom:2px}
+.reader h3,.ptext h3{font-size:19px;text-align:right;font-variant-caps:small-caps}
+.reader h4,.ptext h4{font-size:17.5px;text-align:right;font-style:italic}
+.reader h5,.ptext h5{font-size:17px;text-align:center}
+.reader p.il{font-weight:700;color:var(--gold);text-align:center;margin:1.1em 0 .3em}
+.reader p.ih,.ptext p.ih{margin:.35em 0;padding-left:1.2em;text-indent:-1.2em;line-height:1.45}
+.reader p.is,.ptext p.is{margin:.1em 0;padding-left:2.6em;text-indent:-1em;line-height:1.4;font-size:.95em}
+.reader p.is::before,.ptext p.is::before{content:"•";display:inline-block;width:1em;text-indent:0;color:var(--gold)}
 .badge{font:650 13.5px var(--sans);background:var(--navy);color:#fff;border-radius:7px;padding:2px 7px;margin-right:7px;cursor:pointer;white-space:nowrap;vertical-align:1px}
 .badge.note{background:#8a8f99}
 .badge small{font-weight:500;opacity:.8;margin-left:5px}
@@ -127,6 +146,7 @@ table.tb th{background:var(--gold2);font-weight:600}
 @media(min-width:980px){#peek{left:auto;top:0;max-height:none;width:440px;border-radius:0}#shade.pk{display:none}body.pk #view{margin-right:440px}}
 .ptext{font-family:var(--serif);font-size:16.5px;line-height:1.58}
 .ptext p{margin:.5em 0;white-space:pre-line}
+.ptext h2{margin-top:.6em}
 .ptext p.note{font-size:14px;color:#444}
 .plab{font:600 12px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
 .links{display:flex;flex-wrap:wrap;gap:6px}
@@ -167,9 +187,9 @@ footer{flex:none;display:none}
  <aside id="drawer"></aside>
  <aside id="peek"></aside>
 </main>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=58"></script>
 <script>
-const BUILD="14 novembre 2026";
+const BUILD={it:"22 dicembre 2026",pt:"22 de dezembro de 2026",es:"22 de diciembre de 2026",en:"22 December 2026"};
 const LANGS={it:"Italiano",pt:"Português",es:"Español",en:"English"};
 const LANGFULL={it:"italiano",pt:"portoghese",es:"spagnolo",en:"inglese"};
 const UI={
@@ -185,10 +205,10 @@ const UI={
   group_governo:"Governo e amministrazione",group_tutela:"Tutela",group_preghiera:"Preghiera: Rituale dell’Istituto",
   group_sintesi:"Sintesi",group_altri:"Altri testi",
   legend_approved:"Testo approvato: solo il Capitolo Generale può modificarlo.",
-  legend_revised:"Testo rivisto nell’ottobre 2026, da rivedere dopo il II Capitolo Generale.",
+  legend_revised:"Testo rivisto nel dicembre 2026, da rivedere dopo il II Capitolo Generale.",
   legend_collected:"Testi raccolti il {0}. Tocca un rinvio sottolineato (es. Cost., n. 21) per leggerlo senza perdere il segno.",
-  status_approved:"Approvate · 8 dicembre 2025",status_revised:"Testo rivisto · da rivedere dopo il Capitolo",
-  status_tr_const:"Traduzione delle Costituzioni approvate",status_tr_rev:"Traduzione aggiornata al testo del 15 novembre 2026",
+  status_approved:"Approvate · 8 dicembre 2025",status_revised:"Testo rivisto · da rivedere dopo il Capitolo",status_wait:"Testo dell’ottobre 2026 · ultima revisione ancora da fare",
+  status_tr_const:"Traduzione delle Costituzioni approvate",status_tr_rev:"Traduzione aggiornata al testo del 22 dicembre 2026",
   seg_topic:"Per argomento",seg_words:"Parole esatte",
   empty_q_title:"Nessun passo pertinente per «{0}»",empty_q_hint:"Prova con altre parole (anche una sola, es. obbedienza).",
   ans_title:"Risposta alla domanda",ans_btn:"✨ Rispondi con Claude",ans_sm:"Claude cerca nei testi e risponde citando gli articoli",
@@ -200,7 +220,7 @@ const UI={
   note_word:"nota",unit_art:"art.",unit_n:"n.",
   toc_title:"Indice — {0}",toc_notes:"Note",toc_empty:"Questo libro non ha titoli di sezione.",
   doc_index_btn:"Indice",doc_notes_h:"Note",
-  doc_red_notice:"In questa app il testo è riportato per intero senza colori: le parti che nel file Word sono in rosso qui non si distinguono.",
+  
   peek_based_on:"Si fonda su · rinvia a",peek_cited_by:"Citato da · sviluppato in ({0})",
   peek_open_book:"Apri nel libro",peek_copy:"Copia la citazione",peek_copied:"Copiata",
   tav_unavailable:"Tavole non disponibili.",tav_filter_ph:"Cerca: es. noviziato, viaggio, alienazione…",tav_all:"Tutti",
@@ -222,10 +242,10 @@ const UI={
   group_governo:"Governo e administração",group_tutela:"Proteção",group_preghiera:"Oração: Ritual do Instituto",
   group_sintesi:"Síntese",group_altri:"Outros textos",
   legend_approved:"Texto aprovado: só o Capítulo Geral pode modificá-lo.",
-  legend_revised:"Texto revisto em outubro de 2026, a rever depois do II Capítulo Geral.",
+  legend_revised:"Texto revisto em dezembro de 2026, a rever depois do II Capítulo Geral.",
   legend_collected:"Textos reunidos em {0}. Toca numa remissão sublinhada (ex. Const., n. 21) para a ler sem perder o lugar.",
-  status_approved:"Aprovadas · 8 de dezembro de 2025",status_revised:"Texto revisto · a rever depois do Capítulo",
-  status_tr_const:"Tradução das Constituições aprovadas",status_tr_rev:"Tradução atualizada ao texto de 15 de novembro de 2026",
+  status_approved:"Aprovadas · 8 de dezembro de 2025",status_revised:"Texto revisto · a rever depois do Capítulo",status_wait:"Texto de outubro de 2026 · última revisão ainda por fazer",
+  status_tr_const:"Tradução das Constituições aprovadas",status_tr_rev:"Tradução atualizada ao texto de 22 de dezembro de 2026",
   seg_topic:"Por tema",seg_words:"Palavras exatas",
   empty_q_title:"Nenhuma passagem pertinente para «{0}»",empty_q_hint:"Tenta com outras palavras (mesmo uma só, p. ex. obediência).",
   ans_title:"Resposta à pergunta",ans_btn:"✨ Responde com Claude",ans_sm:"Claude procura nos textos e responde citando os artigos",
@@ -237,7 +257,7 @@ const UI={
   note_word:"nota",unit_art:"art.",unit_n:"n.",
   toc_title:"Índice — {0}",toc_notes:"Notas",toc_empty:"Este livro não tem títulos de secção.",
   doc_index_btn:"Índice",doc_notes_h:"Notas",
-  doc_red_notice:"Nesta aplicação o texto é apresentado na íntegra sem cores: as partes que no ficheiro Word estão em vermelho aqui não se distinguem.",
+  
   peek_based_on:"Baseia-se em · remete para",peek_cited_by:"Citado por · desenvolvido em ({0})",
   peek_open_book:"Abrir no livro",peek_copy:"Copiar a citação",peek_copied:"Copiada",
   tav_unavailable:"Tabelas não disponíveis.",tav_filter_ph:"Pesquisa: p. ex. noviciado, viagem, alienação…",tav_all:"Todos",
@@ -259,10 +279,10 @@ const UI={
   group_governo:"Gobierno y administración",group_tutela:"Protección",group_preghiera:"Oración: Ritual del Instituto",
   group_sintesi:"Síntesis",group_altri:"Otros textos",
   legend_approved:"Texto aprobado: solo el Capítulo General puede modificarlo.",
-  legend_revised:"Texto revisado en octubre de 2026, por revisar después del II Capítulo General.",
+  legend_revised:"Texto revisado en diciembre de 2026, por revisar después del II Capítulo General.",
   legend_collected:"Textos reunidos el {0}. Toca una remisión subrayada (p. ej. Const., n. 21) para leerla sin perder el lugar.",
-  status_approved:"Aprobadas · 8 de diciembre de 2025",status_revised:"Texto revisado · por revisar después del Capítulo",
-  status_tr_const:"Traducción de las Constituciones aprobadas",status_tr_rev:"Traducción actualizada al texto del 15 de noviembre de 2026",
+  status_approved:"Aprobadas · 8 de diciembre de 2025",status_revised:"Texto revisado · por revisar después del Capítulo",status_wait:"Texto de octubre de 2026 · última revisión pendiente",
+  status_tr_const:"Traducción de las Constituciones aprobadas",status_tr_rev:"Traducción actualizada al texto del 22 de diciembre de 2026",
   seg_topic:"Por tema",seg_words:"Palabras exactas",
   empty_q_title:"Ningún pasaje pertinente para «{0}»",empty_q_hint:"Prueba con otras palabras (aunque sea una sola, p. ej. obediencia).",
   ans_title:"Respuesta a la pregunta",ans_btn:"✨ Responde con Claude",ans_sm:"Claude busca en los textos y responde citando los artículos",
@@ -274,7 +294,7 @@ const UI={
   note_word:"nota",unit_art:"art.",unit_n:"n.",
   toc_title:"Índice — {0}",toc_notes:"Notas",toc_empty:"Este libro no tiene títulos de sección.",
   doc_index_btn:"Índice",doc_notes_h:"Notas",
-  doc_red_notice:"En esta aplicación el texto se presenta íntegro sin colores: las partes que en el archivo Word están en rojo aquí no se distinguen.",
+  
   peek_based_on:"Se basa en · remite a",peek_cited_by:"Citado por · desarrollado en ({0})",
   peek_open_book:"Abrir en el libro",peek_copy:"Copiar la cita",peek_copied:"Copiada",
   tav_unavailable:"Tablas no disponibles.",tav_filter_ph:"Busca: p. ej. noviciado, viaje, enajenación…",tav_all:"Todos",
@@ -285,7 +305,7 @@ const UI={
   ask_rate:"Demasiadas solicitudes: inténtalo de nuevo en un minuto.",ask_fail:"No he podido responder ({0}).",ask_retry:"Reintentar",
   hints:[["quién admite al noviciado","quién admite al noviciado"],["obediencia","obediencia"],["viajes y descanso","viajes y descanso"],["Const. 21","Const. 21"]]},
  en:{home_title:"Home",lang_title:"Language of the texts",search_ph:"Search or ask a question…",
-  hero_h1:"Our regulations",hero_p:"All the books of the Institute of the Sons of Saint Anne, starting from the Constitutions.",
+  hero_h1:"Our regulations",hero_p:"All the books of the Institute Sons of Saint Anne, starting from the Constitutions.",
   bigsearch_ph:"Write a question or a topic",search_btn:"Search",hint_label:"Try:",
   tile1_t:"Who decides?",tile1_d:"Every act of governance: who performs it, with what consent or opinion.",
   tile2_t:"What do I ask, and to whom?",tile2_d:"For every brother: permissions, requests, and how to submit them.",
@@ -296,10 +316,10 @@ const UI={
   group_governo:"Governance and administration",group_tutela:"Protection",group_preghiera:"Prayer: Ritual of the Institute",
   group_sintesi:"Summary",group_altri:"Other texts",
   legend_approved:"Approved text: only the General Chapter can amend it.",
-  legend_revised:"Text revised in October 2026, to be reviewed after the Second General Chapter.",
+  legend_revised:"Text revised in December 2026, to be reviewed after the Second General Chapter.",
   legend_collected:"Texts collected on {0}. Tap an underlined cross-reference (e.g. Const., no. 21) to read it without losing your place.",
-  status_approved:"Approved · 8 December 2025",status_revised:"Text revised · to be reviewed after the Chapter",
-  status_tr_const:"Translation of the approved Constitutions",status_tr_rev:"Translation updated to the text of 15 November 2026",
+  status_approved:"Approved · 8 December 2025",status_revised:"Text revised · to be reviewed after the Chapter",status_wait:"Text of October 2026 · final revision still to be done",
+  status_tr_const:"Translation of the approved Constitutions",status_tr_rev:"Translation updated to the text of 22 December 2026",
   seg_topic:"By topic",seg_words:"Exact words",
   empty_q_title:"No relevant passage for “{0}”",empty_q_hint:"Try other words (even a single one, e.g. obedience).",
   ans_title:"Answer to the question",ans_btn:"✨ Answer with Claude",ans_sm:"Claude searches the texts and answers citing the articles",
@@ -311,7 +331,7 @@ const UI={
   note_word:"note",unit_art:"art.",unit_n:"no.",
   toc_title:"Table of contents — {0}",toc_notes:"Notes",toc_empty:"This book has no section headings.",
   doc_index_btn:"Contents",doc_notes_h:"Notes",
-  doc_red_notice:"In this app the text is shown in full without colour: the parts that are in red in the Word file cannot be distinguished here.",
+  
   peek_based_on:"Based on · refers to",peek_cited_by:"Cited by · developed in ({0})",
   peek_open_book:"Open in the book",peek_copy:"Copy the citation",peek_copied:"Copied",
   tav_unavailable:"Tables not available.",tav_filter_ph:"Search: e.g. novitiate, travel, alienation…",tav_all:"All",
@@ -332,24 +352,24 @@ const SIG={
 };
 const UNITN={"01":1,"13":1,"18":1,"03":1};
 /* Stato di ogni libro: per cambiarlo basta modificare questa tabella. */
-const STATUS={"01":["ok","status_approved"]};
+const STATUS={"01":["ok","status_approved"],"17":["rev","status_wait"],"18":["rev","status_wait"]};
 const STDEF=["rev","status_revised"];
 const GROUPS=[["group_fondamento",["01"]],["group_direttorio",["02"]],["group_formazione",["03","04","05","06"]],["group_governo",["07","08","09","10","11","12"]],["group_tutela",["13","14","15"]],["group_preghiera",["16"]],["group_sintesi",["17","18"]]];
 const norm1=new Map();
 function nc(c){let r=norm1.get(c);if(r===undefined){r=c.normalize("NFD")[0]||c;r=r.toLowerCase();if(r.length!==1)r=c;if(r==="’"||r==="‘"||r==="`"||r==="´")r="'";if(r==="“"||r==="”"||r==="«"||r==="»")r='"';if(r==="–"||r==="—")r="-";norm1.set(c,r)}return r}
 function nz(s){let o="";for(let i=0;i<s.length;i++)o+=nc(s[i]);return o}
 const Z=b=>b.z===undefined?(b.z=nz(b.x)):b.z;
-const docs=DATA.map(d=>{let h="";const b=d.b.map(x=>{if(x[0]==="h")h=x[2];return{t:x[0],l:x[1],x:x[2],n:x[3],s:x[4]||null,h}});const R={};if(d.r)for(const r of d.r)(R[r[0]]=R[r[0]]||[]).push(r);return{id:d.id,lang:d.lang,num:d.num,title:d.title,b,R,hasR:!!d.r}});
+const docs=DATA.map(d=>{let h="";const b=d.b.map(x=>{if(x[0]==="h")h=x[2];return{t:x[0],l:x[1],x:x[2],n:x[3],s:x[4]||null,f:x[5]||null,h}});const R={};if(d.r)for(const r of d.r)(R[r[0]]=R[r[0]]||[]).push(r);return{id:d.id,lang:d.lang,num:d.num,title:d.title,b,R,hasR:!!d.r}});
 const byId=Object.fromEntries(docs.map(d=>[d.id,d]));
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 let S={lang:"it",q:"",mode:"q",stem:false,terms:[],art:null,qres:null,res:null,cnt:{},marks:[],cur:-1,doc:null};
-const stOf=d=>d.lang!=="it"?(d.num==="01"?["ok","status_tr_const"]:["rev","status_tr_rev"]):(STATUS[d.num]||STDEF);
+const stOf=d=>d.num==="17"||d.num==="18"?STATUS[d.num]:d.lang!=="it"?(d.num==="01"?["ok","status_tr_const"]:["rev","status_tr_rev"]):(STATUS[d.num]||STDEF);
 const stHtml=d=>{const s=stOf(d);return `<span class="st ${s[0]}"><i></i>${esc(t(s[1]))}</span>`};
 function scope(){return docs.filter(d=>d.lang===S.lang)}
 /* ---------- indici */
 function idx(d){if(d.ix)return d.ix;const art=new Map(),sec=new Map(),note=new Map(),own=new Array(d.b.length).fill(-1);let cur=-1;const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
- d.b.forEach((b,i)=>{if(b.t==="h"){if(b.s){sec.set(b.s,i);cur=i}else{cur=d.num==="03"?cur:-1;if(d.num==="03"&&b.l===1){cur=-1;const m=b.x.match(/^CAPITOLO ([IVX]+)\b/);if(m&&ROM[m[1]]&&!sec.has(String(ROM[m[1]])))sec.set(String(ROM[m[1]]),i)}}}
+ d.b.forEach((b,i)=>{if(b.t==="h"){if(b.s){sec.set(b.s,i);cur=i}else{cur=d.num==="03"?cur:-1;if(d.num==="03"&&b.l===1){cur=-1;const m=b.x.match(/^(?:Capitolo|Capítulo|Chapter) ([IVX]+)\b/i);if(m&&ROM[m[1]]&&!sec.has(String(ROM[m[1]])))sec.set(String(ROM[m[1]]),i)}}}
   else if(b.t==="p"&&b.n){if(!art.has(b.n))art.set(b.n,i);cur=i}
   else if(b.t==="n"){note.set(b.n,i);cur=-2}
   own[i]=b.t==="n"?-1:cur});
@@ -375,7 +395,7 @@ function rankQ(str){
  const T=words.map(mkTerm);const stems=T.map(t=>t.s),rxs=T.map(t=>t.rx);
  if(!T.length)return{stems,rxs,list:[],ok:()=>false};
  const cand=[];const df=T.map(()=>0);let N=0;
- for(const d of scope())for(let i=0;i<d.b.length;i++){const b=d.b[i];if(b.t==="h"||b.t==="rh"||b.x.length<20)continue;N++;const z=Z(b);
+ for(const d of scope())for(let i=0;i<d.b.length;i++){const b=d.b[i];if(b.t==="h"||b.t==="rh"||b.t==="c"||b.x.length<20)continue;N++;const z=Z(b);
   let tfs=null;for(let k=0;k<T.length;k++){const m=z.match(rxs[k]);if(m){(tfs=tfs||new Array(T.length).fill(0))[k]=m.length;df[k]++}}
   if(tfs)cand.push({d,i,b,tfs})}
  const idf=df.map(x=>Math.log(1+N/(1+x)));
@@ -394,18 +414,23 @@ function parse(q){const t=[];const re=/"([^"]+)"|(\S+)/g;let m;while(m=re.exec(q
 function find(z,t,from){return z.indexOf(t,from)}
 function ranges(z,terms){const r=[];if(S.stem){for(const rx of ((S.docMode?S.rxsMain:S.rxs)||[])){rx.lastIndex=0;let m;while(m=rx.exec(z)){const st=m.index+m[1].length;r.push([st,st+m[2].length]);if(!m[0].length)rx.lastIndex++}}}else for(const t of terms){let i=find(z,t,0);while(i>=0){r.push([i,i+t.length]);i=find(z,t,i+t.length)}}r.sort((a,b)=>a[0]-b[0]);const m=[];for(const x of r){if(m.length&&x[0]<=m[m.length-1][1])m[m.length-1][1]=Math.max(m[m.length-1][1],x[1]);else m.push(x.slice())}return m}
 function hl(x,z,terms){if(!terms||!terms.length)return esc(x);const r=ranges(z,terms);let o="",p=0;for(const [a,b] of r){o+=esc(x.slice(p,a))+"<mark>"+esc(x.slice(a,b))+"</mark>";p=b}return o+esc(x.slice(p))}
-function richRange(d,bi,a,e,terms){const b=d.b[bi],x=b.x;const rs=(d.R[bi]||[]).filter(r=>r[1]>=a&&r[2]<=e).sort((p,q)=>p[1]-q[1]);const on=terms&&terms.length;const z=on?Z(b):null;const seg=(s,t)=>on?hl(x.slice(s,t),z.slice(s,t),terms):esc(x.slice(s,t));let o="",p=a;
+function richRange(d,bi,a,e,terms){const b=d.b[bi],x=b.x;const rs=(d.hasR?d.R[bi]||[]:[...x.matchAll(/\[(\d+)\]/g)].filter(m=>idx(d).note.has(+m[1])).map(m=>[bi,m.index,m.index+m[0].length,"",+m[1]])).filter(r=>r[1]>=a&&r[2]<=e).sort((p,q)=>p[1]-q[1]);const on=terms&&terms.length;const z=on?Z(b):null;const seg0=(s,t)=>on?hl(x.slice(s,t),z.slice(s,t),terms):esc(x.slice(s,t));
+ const seg=(s,t)=>{if(!b.f)return seg0(s,t);let o="",p=s;for(const [u,v,c] of b.f){const A=Math.max(p,u),E=Math.min(t,v);if(E<=A)continue;o+=seg0(p,A)+`<span class="${[...c].map(k=>"f"+k).join(" ")}">${seg0(A,E)}</span>`;p=E}return o+seg0(p,t)};let o="",p=a;
  for(const r of rs){if(r[1]<p)continue;o+=seg(p,r[1]);if(r[3]==="")o+=`<sup class="nt" data-d="${d.id}" data-k="${r[4]}">${r[4]}</sup>`;else o+=`<a class="rf" data-t="${r[3]}" data-k="${r[4]}">${seg(r[1],r[2])}</a>`;p=r[2]}
  return o+seg(p,e)}
 function cells(x){const out=[];let p=0,i;while((i=x.indexOf(" ‖ ",p))>=0){out.push([p,i]);p=i+3}out.push([p,x.length]);return out}
 function blocksHtml(d,list,terms,opt){opt=opt||{};let h="",i=0;
  while(i<list.length){const bi=list[i],b=d.b[bi];
-  if(b.t==="rh"||b.t==="r"){h+=`<table class="tb" id="b${opt.ids?bi:""}">`;while(i<list.length&&(d.b[list[i]].t==="r"||d.b[list[i]].t==="rh")){const k=list[i],r=d.b[k],tg=r.t==="rh"?"th":"td";h+=`<tr${opt.ids?` id="b${k}"`:""}>`+cells(r.x).map(c=>`<${tg}>${richRange(d,k,c[0],c[1],terms)}</${tg}>`).join("")+"</tr>";i++}h+="</table>";continue}
+  if(b.t==="rh"||b.t==="r"){h+=`<table class="tb" id="b${opt.ids?bi:""}">`;while(i<list.length&&(d.b[list[i]].t==="r"||d.b[list[i]].t==="rh")){const k=list[i],r=d.b[k],tg=r.t==="rh"?"th":"td";h+=`<tr${opt.ids?` id="b${k}"`:""}>`+cells(r.x).map(c=>`<${tg}${c[1]-c[0]>70?' class="j"':""}>${richRange(d,k,c[0],c[1],terms).replace(/ • /g,"<br>• ")}</${tg}>`).join("")+"</tr>";i++}h+="</table>";continue}
   const id=opt.ids?` id="b${bi}"`:"";
-  if(b.t==="h"){const k=Math.min(b.l+1,5);h+=`<h${k}${id}>${richRange(d,bi,0,b.x.length,terms)}</h${k}>`}
+  if(b.t==="h"){const k=Math.min(b.l+1,5);const q=b.l===1?b.x.indexOf(" · "):-1;h+=`<h${k}${id}>${q>0?`<span class="cap">${richRange(d,bi,0,q,terms)}</span>${richRange(d,bi,q+3,b.x.length,terms)}`:richRange(d,bi,0,b.x.length,terms)}</h${k}>`}
+  else if(b.t==="c")h+=`<p${id} class="cov c${b.l}">${richRange(d,bi,0,b.x.length,terms)}</p>`
+  else if(b.t==="il")h+=`<p${id} class="il">${esc(b.x)}</p>`
+  else if(b.t==="ih"||b.t==="is"){const q=b.t==="ih"?(b.x.indexOf(":")+1||b.x.length):0;h+=`<p${id} class="${b.t}">${q?`<b>${richRange(d,bi,0,q,terms)}</b>`:""}${richRange(d,bi,q,b.x.length,terms)}</p>`}
   else if(b.n&&(b.t==="p"||b.t==="n")){const off=(b.x.match(/^\d+\.\s*/)||[""])[0].length;let extra="";if(b.t==="p"&&opt.rev&&d.hasR){const c=citedBy(d,bi).length;if(c)extra=`<small>↩ ${c}</small>`}
    h+=`<p${id} class="${b.t==="n"?"note":"art"}"><span class="badge ${b.t==="n"?"note":""}" data-d="${d.id}" data-i="${bi}">${b.n}${extra}</span>${richRange(d,bi,off,b.x.length,terms)}</p>`}
-  else h+=`<p${id}>${richRange(d,bi,0,b.x.length,terms)}</p>`;
+  else{const m=b.x.match(/^(•|–|—|[a-z]\)|\d{1,2}[.)])\s+/),k=[m?"li":"",b.l===1?"rub":b.l===2?"ctr":b.l===3?"rgt":"",/…{6}|_{6}/.test(b.x)?"frm":""].filter(Boolean).join(" ");
+   h+=`<p${id}${k?` class="${k}"`:""}>${m?`<span class="mk">${richRange(d,bi,0,m[1].length,terms)}</span>`:""}${richRange(d,bi,m?m[0].length:0,b.x.length,terms)}</p>`}
   i++}
  return h}
 /* ---------- navigazione */
@@ -422,7 +447,7 @@ function bookList(cnt){const sc=scope(),m=Object.fromEntries(sc.map(d=>[d.num,d]
  const rest=sc.filter(d=>!used.has(d.id));if(rest.length)h+=`<h2 class="sec">${esc(t("group_altri"))}</h2><div class="books">${rest.map(d=>bookRow(d,cnt&&cnt[d.id])).join("")}</div>`;return h}
 function renderHome(){const v=$("#view");v.scrollTop=0;
  const hints=(UI[S.lang]&&UI[S.lang].hints)||UI.it.hints;
- v.innerHTML=`<div class="hero"><div class="in"><h1>${esc(t("hero_h1"))}</h1><p>${esc(t("hero_p"))}</p>
+ v.innerHTML=`<div class="hero"><div class="in"><h1>${esc(t("hero_h1"))}</h1><p>${esc(t("hero_p"))}<br><b>${esc({it:"Versione del ",pt:"Versão de ",es:"Versión del ",en:"Version of "}[S.lang]+BUILD[S.lang])}</b></p>
  <div class="bigsearch"><input id="bq" type="search" enterkeyhint="search" placeholder="${esc(t("bigsearch_ph"))}"><button id="bgo">${esc(t("search_btn"))}</button></div>
  <div class="hint">${esc(t("hint_label"))} ${hints.map(([lbl,q])=>`<a data-q="${esc(q)}">${esc(lbl)}</a>`).join("")}</div></div></div>
  <div class="wrap">
@@ -433,7 +458,7 @@ function renderHome(){const v=$("#view");v.scrollTop=0;
   <button class="tile" data-go='{"v":"doc","id":"${S.lang}-01"}'><span class="ic">📖</span><b>${esc(t("tile4_t"))}</b><span>${esc(t("tile4_d"))}</span></button>
  </div>
  ${bookList()}
- <div class="legend"><span class="st ok"><i></i>${esc(t("legend_approved"))}</span><span class="st"><i></i>${esc(t("legend_revised"))}</span><span>${esc(t("legend_collected").split("{0}").join(BUILD))}</span></div>
+ <div class="legend"><span class="st ok"><i></i>${esc(t("legend_approved"))}</span><span class="st"><i></i>${esc(t("legend_revised"))}</span><span>${esc(t("legend_collected").split("{0}").join(BUILD[S.lang]||BUILD.it))}</span></div>
  </div>`;
  $("#bq").onkeydown=e=>{if(e.key==="Enter")doSearch(e.target.value)};$("#bgo").onclick=()=>doSearch($("#bq").value)}
 function doSearch(q){q=(q||"").trim();if(!q)return;$("#q").value=q;go({v:"res",q,mode:"q"})}
@@ -450,8 +475,8 @@ function renderSearch(s){S.docMode=false;S.q=s.q;S.mode=s.mode||"q";$("#q").valu
   if(!L2.length){v.innerHTML=`<div class="wrap">${top}<div class="empty"><b>${esc(t("empty_q_title").split("{0}").join(S.q))}</b><p>${esc(t("empty_q_hint"))}</p></div></div>`;return}
   let h=`<div class="wrap">${top}<div class="ans" id="ans"><h4>${esc(t("ans_title"))}</h4><button class="tool" onclick="askClaude()">${esc(t("ans_btn"))}</button><span class="sm">${esc(t("ans_sm"))}</span></div><p class="summary">${esc(t("summary_q").split("{0}").join(S.q))}</p>`;
   let th="";{const d15=byId[S.lang+"-17"];const okT=S.qres.ok;let n=0;const ua=t("unit_art");
-   if(d15)for(const tv of tavole(S.lang)){if(tv.code>"E")continue;for(const g of tv.groups)for(const i of g.rows){if(n>=4)break;const b=d15.b[i];if(!okT(Z(b)))continue;const cs=cells(b.x);const last=cs[cs.length-1];const num=parseInt(b.x.slice(last[0],last[1]),10);if(!num)continue;const tg=target("15",num);if(!tg)continue;n++;
-     th+=`<div class="hit" data-peek="${S.lang}-15|${tg.i}"><div class="ctx"><span class="doc">${tv.code==="E"?esc(t("tile2_t")):esc(t("tile1_t"))}</span> · ${esc(g.who)}${g.mode&&tv.code!=="E"?" · "+g.mode[1]:""} · ${esc(ua)} ${num}</div><div class="tx">${hl(b.x.slice(cs[0][0],cs[0][1]),Z(b).slice(cs[0][0],cs[0][1]),S.terms)}${cs.length>2&&tv.code==="E"?`<br><span style="font-size:14.5px;color:#444">${esc(b.x.slice(cs[1][0],cs[1][1]))}</span>`:""}</div></div>`}}
+   if(d15)for(const tv of tavole(S.lang)){if(tv.code>"E")continue;for(const g of tv.groups)for(const i of g.rows){if(n>=4)break;const b=d15.b[i];if(!okT(Z(b)))continue;const cs=cells(b.x);const last=cs[cs.length-1];const num=parseInt(b.x.slice(last[0],last[1]),10);if(!num)continue;const tg=target("17",num);if(!tg)continue;n++;
+     th+=`<div class="hit" data-peek="${S.lang}-17|${tg.i}"><div class="ctx"><span class="doc">${tv.code==="E"?esc(t("tile2_t")):esc(t("tile1_t"))}</span> · ${esc(g.who)}${g.mode&&tv.code!=="E"?" · "+g.mode[1]:""} · ${esc(ua)} ${num}</div><div class="tx">${hl(b.x.slice(cs[0][0],cs[0][1]),Z(b).slice(cs[0][0],cs[0][1]),S.terms)}${cs.length>2&&tv.code==="E"?`<br><span style="font-size:14.5px;color:#444">${esc(b.x.slice(cs[1][0],cs[1][1]))}</span>`:""}</div></div>`}}
    if(th)th=`<h2 class="sec" style="margin-top:6px">${esc(t("from_tavole"))}</h2>`+th+`<h2 class="sec">${esc(t("in_texts"))}</h2>`}
   h+=th;for(const c of L2)h+=hitHtml(c.d,c.i,true);v.innerHTML=h+"</div>";return}
  else{S.terms=parse(S.q);for(const d of dd){const hits=[];d.b.forEach((b,i)=>{if(b.t==="rh")return;const z=Z(b);if(S.terms.every(t=>z.indexOf(t)>=0))hits.push(i)});if(hits.length)res.push({d,hits})}}
@@ -471,7 +496,7 @@ function renderDoc(d,blk,useHl){S.doc=d;S.docMode=true;const v=$("#view");const 
  const fn=d.b.findIndex(b=>b.t==="n");let body;
  if(fn>0)body=blocksHtml(d,all.slice(0,fn),terms,{ids:1,rev:1})+`<h3 id="notes">${esc(t("doc_notes_h"))}</h3>`+blocksHtml(d,all.slice(fn),terms,{ids:1});else body=blocksHtml(d,all,terms,{ids:1,rev:1});
  const hasArt=d.b.some(b=>b.t==="p"&&b.n);
- v.innerHTML=`<div class="rhead"><div class="in"><button class="chip" onclick="back()">←</button><div class="ti"><b>${d.num} · ${esc(d.title)}</b>${stHtml(d)}</div><button class="chip" onclick="openToc()">${esc(t("doc_index_btn"))}</button>${hasArt?`<input id="jump" type="number" inputmode="numeric" min="1" placeholder="${unit(d.num)}">`:""}</div><div class="occ" id="occ"><span id="hc"></span><button class="chip" onclick="step(-1)">▲</button><button class="chip" onclick="step(1)">▼</button></div></div><div class="reader">${d.lang==="it"&&stOf(d)[0]==="rev"&&d.b.slice(0,30).some(b=>/in rosso/.test(b.x))?`<div class="notice" style="font-family:var(--sans)">${esc(t("doc_red_notice"))}</div>`:""}${body}</div>`;
+ v.innerHTML=`<div class="rhead"><div class="in"><button class="chip" onclick="back()">←</button><div class="ti"><b>${d.num} · ${esc(d.title)}</b>${stHtml(d)}</div><button class="chip" onclick="openToc()">${esc(t("doc_index_btn"))}</button>${hasArt?`<input id="jump" type="number" inputmode="numeric" min="1" placeholder="${unit(d.num)}">`:""}</div><div class="occ" id="occ"><span id="hc"></span><button class="chip" onclick="step(-1)">▲</button><button class="chip" onclick="step(1)">▼</button></div></div><div class="reader" lang="${d.lang}">${body}</div>`;
  S.marks=[...v.querySelectorAll(".reader mark")];S.cur=-1;
  const j=$("#jump");if(j)j.onkeydown=e=>{if(e.key==="Enter"){const i=idx(d).art.get(+e.target.value);if(i!=null){goBlock(i);e.target.blur()}else e.target.style.background="#fdd"}};
  if(blk!=null){const m=S.marks.findIndex(m=>{const p=m.closest("[id]");return p&&p.id==="b"+blk});if(m>=0)setCur(m);else goBlock(blk)}else v.scrollTop=0;
@@ -497,7 +522,7 @@ function drawPeek(){const {d,i}=PK[PK.length-1];const p=$("#peek");const list=ar
  const cb=d.hasR&&b.t!=="n"?citedBy(d,i):[];
  const rank=n=>n==="01"?0:n==="02"?1:n==="03"?2:3;const outs=[...out.values()].sort((a,c)=>rank(a[3])-rank(c[3])||a[3].localeCompare(c[3])||String(a[4]).localeCompare(String(c[4]),undefined,{numeric:true}));
  const byBook=new Map();for(const c of cb){if(!byBook.has(c.d.num))byBook.set(c.d.num,[]);byBook.get(c.d.num).push(c)}
- let h=`<div class="phead">${PK.length>1?`<button class="x" onclick="PK.pop();drawPeek()">←</button>`:""}<b>${esc(labelOf(d,i))}<br><span class="st ${stOf(d)[0]}" style="font-weight:400"><i></i>${esc(d.title)}</span></b><button class="x" onclick="closePeek()">✕</button></div><div class="pbody"><div class="ptext">${blocksHtml(d,list,null)}${notes.length?`<div class="plab">Note</div>`+blocksHtml(d,notes,null):""}</div>`;
+ let h=`<div class="phead">${PK.length>1?`<button class="x" onclick="PK.pop();drawPeek()">←</button>`:""}<b>${esc(labelOf(d,i))}<br><span class="st ${stOf(d)[0]}" style="font-weight:400"><i></i>${esc(d.title)}</span></b><button class="x" onclick="closePeek()">✕</button></div><div class="pbody"><div class="ptext" lang="${d.lang}">${blocksHtml(d,list,null)}${notes.length?`<div class="plab">Note</div>`+blocksHtml(d,notes,null):""}</div>`;
  if(outs.length)h+=`<div class="plab">${esc(t("peek_based_on"))}</div><div class="links">${outs.map(r=>`<span class="lk ${r[3]==="01"?"top":""} rf" data-t="${r[3]}" data-k="${r[4]}">${esc(refLabel(d.lang,r[3],r[4],r[5]))}</span>`).join("")}</div>`;
  if(cb.length){h+=`<div class="plab">${esc(t("peek_cited_by").split("{0}").join(cb.length))}</div>`;for(const [num,L] of [...byBook].sort((a,c)=>a[0].localeCompare(c[0])))h+=`<div class="links" style="margin-bottom:6px">${L.slice(0,40).map(c=>`<span class="lk" data-peek="${c.d.id}|${c.o>=0?c.o:c.bi}" ${c.o<0?`data-raw="1"`:""}>${esc(c.o>=0?labelOf(c.d,c.o):labelOf(c.d,c.bi))}</span>`).join("")}</div>`}
  h+=`<div class="pact"><button data-open="${d.id}" data-blk="${i}">${esc(t("peek_open_book"))}</button><button class="sec" id="cpy">${esc(t("peek_copy"))}</button></div></div>`;
