@@ -187,7 +187,7 @@ footer{flex:none;display:none}
  <aside id="drawer"></aside>
  <aside id="peek"></aside>
 </main>
-<script src="data.js?v=58"></script>
+<script src="data.js?v=63"></script>
 <script>
 const BUILD={it:"22 dicembre 2026",pt:"22 de dezembro de 2026",es:"22 de diciembre de 2026",en:"22 December 2026"};
 const LANGS={it:"Italiano",pt:"Português",es:"Español",en:"English"};
@@ -207,7 +207,7 @@ const UI={
   legend_approved:"Testo approvato: solo il Capitolo Generale può modificarlo.",
   legend_revised:"Testo rivisto nel dicembre 2026, da rivedere dopo il II Capitolo Generale.",
   legend_collected:"Testi raccolti il {0}. Tocca un rinvio sottolineato (es. Cost., n. 21) per leggerlo senza perdere il segno.",
-  status_approved:"Approvate · 8 dicembre 2025",status_revised:"Testo rivisto · da rivedere dopo il Capitolo",status_wait:"Testo dell’ottobre 2026 · ultima revisione ancora da fare",
+  status_approved:"Approvate · 8 dicembre 2025",status_revised:"Testo rivisto · da rivedere dopo il Capitolo",
   status_tr_const:"Traduzione delle Costituzioni approvate",status_tr_rev:"Traduzione aggiornata al testo del 22 dicembre 2026",
   seg_topic:"Per argomento",seg_words:"Parole esatte",
   empty_q_title:"Nessun passo pertinente per «{0}»",empty_q_hint:"Prova con altre parole (anche una sola, es. obbedienza).",
@@ -244,7 +244,7 @@ const UI={
   legend_approved:"Texto aprovado: só o Capítulo Geral pode modificá-lo.",
   legend_revised:"Texto revisto em dezembro de 2026, a rever depois do II Capítulo Geral.",
   legend_collected:"Textos reunidos em {0}. Toca numa remissão sublinhada (ex. Const., n. 21) para a ler sem perder o lugar.",
-  status_approved:"Aprovadas · 8 de dezembro de 2025",status_revised:"Texto revisto · a rever depois do Capítulo",status_wait:"Texto de outubro de 2026 · última revisão ainda por fazer",
+  status_approved:"Aprovadas · 8 de dezembro de 2025",status_revised:"Texto revisto · a rever depois do Capítulo",
   status_tr_const:"Tradução das Constituições aprovadas",status_tr_rev:"Tradução atualizada ao texto de 22 de dezembro de 2026",
   seg_topic:"Por tema",seg_words:"Palavras exatas",
   empty_q_title:"Nenhuma passagem pertinente para «{0}»",empty_q_hint:"Tenta com outras palavras (mesmo uma só, p. ex. obediência).",
@@ -281,7 +281,7 @@ const UI={
   legend_approved:"Texto aprobado: solo el Capítulo General puede modificarlo.",
   legend_revised:"Texto revisado en diciembre de 2026, por revisar después del II Capítulo General.",
   legend_collected:"Textos reunidos el {0}. Toca una remisión subrayada (p. ej. Const., n. 21) para leerla sin perder el lugar.",
-  status_approved:"Aprobadas · 8 de diciembre de 2025",status_revised:"Texto revisado · por revisar después del Capítulo",status_wait:"Texto de octubre de 2026 · última revisión pendiente",
+  status_approved:"Aprobadas · 8 de diciembre de 2025",status_revised:"Texto revisado · por revisar después del Capítulo",
   status_tr_const:"Traducción de las Constituciones aprobadas",status_tr_rev:"Traducción actualizada al texto del 22 de diciembre de 2026",
   seg_topic:"Por tema",seg_words:"Palabras exactas",
   empty_q_title:"Ningún pasaje pertinente para «{0}»",empty_q_hint:"Prueba con otras palabras (aunque sea una sola, p. ej. obediencia).",
@@ -318,7 +318,7 @@ const UI={
   legend_approved:"Approved text: only the General Chapter can amend it.",
   legend_revised:"Text revised in December 2026, to be reviewed after the Second General Chapter.",
   legend_collected:"Texts collected on {0}. Tap an underlined cross-reference (e.g. Const., no. 21) to read it without losing your place.",
-  status_approved:"Approved · 8 December 2025",status_revised:"Text revised · to be reviewed after the Chapter",status_wait:"Text of October 2026 · final revision still to be done",
+  status_approved:"Approved · 8 December 2025",status_revised:"Text revised · to be reviewed after the Chapter",
   status_tr_const:"Translation of the approved Constitutions",status_tr_rev:"Translation updated to the text of 22 December 2026",
   seg_topic:"By topic",seg_words:"Exact words",
   empty_q_title:"No relevant passage for “{0}”",empty_q_hint:"Try other words (even a single one, e.g. obedience).",
@@ -352,7 +352,7 @@ const SIG={
 };
 const UNITN={"01":1,"13":1,"18":1,"03":1};
 /* Stato di ogni libro: per cambiarlo basta modificare questa tabella. */
-const STATUS={"01":["ok","status_approved"],"17":["rev","status_wait"],"18":["rev","status_wait"]};
+const STATUS={"01":["ok","status_approved"]};
 const STDEF=["rev","status_revised"];
 const GROUPS=[["group_fondamento",["01"]],["group_direttorio",["02"]],["group_formazione",["03","04","05","06"]],["group_governo",["07","08","09","10","11","12"]],["group_tutela",["13","14","15"]],["group_preghiera",["16"]],["group_sintesi",["17","18"]]];
 const norm1=new Map();
@@ -364,7 +364,7 @@ const byId=Object.fromEntries(docs.map(d=>[d.id,d]));
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 let S={lang:"it",q:"",mode:"q",stem:false,terms:[],art:null,qres:null,res:null,cnt:{},marks:[],cur:-1,doc:null};
-const stOf=d=>d.num==="17"||d.num==="18"?STATUS[d.num]:d.lang!=="it"?(d.num==="01"?["ok","status_tr_const"]:["rev","status_tr_rev"]):(STATUS[d.num]||STDEF);
+const stOf=d=>d.lang!=="it"?(d.num==="01"?["ok","status_tr_const"]:["rev","status_tr_rev"]):(STATUS[d.num]||STDEF);
 const stHtml=d=>{const s=stOf(d);return `<span class="st ${s[0]}"><i></i>${esc(t(s[1]))}</span>`};
 function scope(){return docs.filter(d=>d.lang===S.lang)}
 /* ---------- indici */
